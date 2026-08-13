@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LLL的游戏作品集</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#1c1a33;
+    --muted:#443f63;
+    --accent:#7c3aed;
+    --grad:linear-gradient(120deg,#7c3aed 0%, #db2777 50%, #f97316 100%);
+    --grad-soft:linear-gradient(120deg,rgba(124,58,237,.14),rgba(219,39,119,.12),rgba(249,115,22,.1));
+    --glass:rgba(255,255,255,.62);
+    --glass-strong:rgba(255,255,255,.82);
+    --border:rgba(255,255,255,.7);
+    --shadow:0 18px 50px rgba(76,60,140,.16);
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--ink);
+    line-height:1.65;
+    overflow-x:hidden;
+    background:
+      radial-gradient(ellipse 720px 560px at 12% 8%, rgba(124,58,237,.30), transparent 55%),
+      radial-gradient(ellipse 680px 520px at 88% 12%, rgba(236,72,153,.26), transparent 55%),
+      radial-gradient(ellipse 760px 600px at 78% 88%, rgba(249,115,22,.20), transparent 55%),
+      radial-gradient(ellipse 620px 480px at 8% 80%, rgba(6,182,212,.18), transparent 55%),
+      linear-gradient(160deg,#faf7ff 0%, #fdf2f8 50%, #fff7ed 100%);
+    background-attachment:fixed;
+    min-height:100vh;
+  }
+  h1,h2,h3,.brand{font-family:"Rajdhani","Noto Sans SC",sans-serif;letter-spacing:.4px}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+
+  /* ===== NAV ===== */
+  nav{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(18px) saturate(180%);
+    background:rgba(255,255,255,.55);
+    border-bottom:1px solid rgba(255,255,255,.6);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .brand{font-size:19px;font-weight:700;text-transform:uppercase;letter-spacing:2px;
+    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .nav-links{display:flex;gap:30px;font-size:14px;font-weight:600}
+  .nav-links a{color:var(--muted);transition:.25s;position:relative}
+  .nav-links a::after{content:'';position:absolute;bottom:-6px;left:0;width:0;height:2px;background:var(--grad);transition:.25s;border-radius:1px}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-links a:hover::after{width:100%}
+
+  /* ===== HERO ===== */
+  header.hero{padding:120px 0 0px;position:relative;z-index:1;min-height:540px;display:flex;align-items:center}
+  .hero-inner{position:relative;z-index:2;width:100%;text-align:center}
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--glass-strong);border:1px solid var(--border);
+    color:var(--accent);font-size:13px;font-weight:700;padding:7px 16px;
+    border-radius:999px;margin-bottom:22px;letter-spacing:.5px;box-shadow:var(--shadow)
+  }
+  .hero-badge span.dot{width:8px;height:8px;border-radius:50%;background:var(--grad);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .hero h1{
+    font-size:clamp(40px,6.5vw,66px);line-height:1.05;margin-bottom:16px;font-weight:700;text-align:center;
+    background:linear-gradient(120deg,#5b21b6 0%, #be185d 55%, #c2410c 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 2px 14px rgba(124,58,237,.35)) drop-shadow(0 0 28px rgba(219,39,119,.25));
+    animation:titleGlow 4s ease-in-out infinite
+  }
+  @keyframes titleGlow{
+    0%,100%{filter:drop-shadow(0 2px 14px rgba(124,58,237,.30)) drop-shadow(0 0 22px rgba(219,39,119,.20))}
+    50%{filter:drop-shadow(0 2px 20px rgba(124,58,237,.50)) drop-shadow(0 0 38px rgba(219,39,119,.38))}
+  }
+  .hero .sub{font-size:18px;font-weight:700;margin-bottom:14px;
+    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{color:#2e2a4d;max-width:580px;font-size:16px;font-weight:500;margin:0 auto 32px auto;line-height:1.8;text-align:center}
+  .btn{display:inline-block;padding:13px 26px;border-radius:999px;font-weight:700;font-size:14.5px;
+    transition:.25s;cursor:pointer;border:0}
+  .btn-primary{background:var(--grad);color:#fff;box-shadow:0 12px 30px rgba(219,39,119,.35)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(219,39,119,.45)}
+  .btn-ghost{background:var(--glass-strong);border:1px solid var(--border);color:var(--ink);margin-left:12px;box-shadow:var(--shadow)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* ===== STATS ROW ===== */
+  .stats-row{display:flex;gap:18px;margin-top:42px;flex-wrap:wrap}
+  .stat-card{
+    flex:1;min-width:140px;max-width:200px;
+    background:var(--glass-strong);border:1px solid var(--border);
+    border-radius:16px;padding:18px 20px;transition:.25s;box-shadow:var(--shadow)
+  }
+  .stat-card:hover{transform:translateY(-3px);box-shadow:0 22px 46px rgba(124,58,237,.22)}
+  .stat-num{font-family:"Rajdhani",sans-serif;font-size:30px;font-weight:700;
+    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.2}
+  .stat-label{font-size:12.5px;color:var(--muted);margin-top:4px;font-weight:600}
+
+  /* ===== SECTION ===== */
+  section{padding:40px 0;position:relative;z-index:1}
+  .sec-title{font-size:30px;font-weight:700;
+    background:linear-gradient(120deg,#5b21b6,#be185d);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 16px rgba(219,39,119,.22))}
+  .sec-sub{color:var(--muted);font-size:14.5px;margin-top:6px}
+
+  /* ===== FILTER ===== */
+  .filters{display:flex;gap:9px;flex-wrap:wrap;margin:28px 0 32px}
+  .filter{
+    padding:8px 18px;border-radius:999px;border:1px solid var(--border);
+    background:var(--glass-strong);color:var(--muted);cursor:pointer;font-size:13.5px;font-weight:600;transition:.25s;box-shadow:var(--shadow)
+  }
+  .filter:hover{color:var(--ink)}
+  .filter.active{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 10px 24px rgba(219,39,119,.3)}
+
+  /* ===== GRID ===== */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
+  .card{
+    background:var(--glass);border:1px solid var(--border);border-radius:var(--radius);
+    overflow:hidden;transition:transform .55s cubic-bezier(.2,.7,.2,1), opacity .55s ease, box-shadow .3s;
+    display:flex;flex-direction:column;backdrop-filter:blur(8px);
+    box-shadow:var(--shadow);opacity:0;transform:translateY(26px)
+  }
+  .card.in{opacity:1;transform:translateY(0)}
+  .card:hover{transform:translateY(-6px);box-shadow:0 26px 56px rgba(124,58,237,.26)}
+  .thumb{height:160px;display:flex;align-items:center;justify-content:center;position:relative;color:#fff;font-weight:700;letter-spacing:1px;text-align:center;padding:14px;overflow:hidden}
+  .thumb img{width:100%;height:100%;object-fit:contain}
+  .thumb .ph{opacity:.95;font-size:14.5px;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+  .thumb .tag{position:absolute;top:11px;left:11px;font-size:11.5px;font-weight:600;background:rgba(0,0,0,.4);backdrop-filter:blur(8px);padding:4px 11px;border-radius:999px}
+  .card-body{padding:17px 19px 20px;display:flex;flex-direction:column;gap:9px;flex:1}
+  .card-body h3{font-size:17.5px;font-weight:700;color:var(--ink)}
+  .tags{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{font-size:11.5px;color:#be185d;background:rgba(219,39,119,.1);padding:3px 10px;border-radius:999px;font-weight:600}
+  .card-body p{color:var(--muted);font-size:13.5px;flex:1;line-height:1.65}
+  .more{font-size:13.5px;font-weight:700;cursor:pointer;align-self:flex-start;transition:.2s;
+    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .more:hover{filter:brightness(1.15);text-decoration:underline}
+
+  /* category colors */
+  .c-dev{background:linear-gradient(135deg,#7c3aed,#6d28d9 45%, #06b6d4)}
+  .c-ue{background:linear-gradient(135deg,#2563eb,#3b82f6 45%, #06b6d4)}
+  .c-art{background:linear-gradient(135deg,#db2777,#ec4899 45%, #f97316)}
+
+  /* ===== ABOUT ===== */
+  .about-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:36px;align-items:start}
+  .about p{color:var(--muted);margin-bottom:14px;font-size:14.5px;line-height:1.8}
+  .skills{display:flex;flex-wrap:wrap;gap:10px}
+  .skill{background:var(--glass-strong);border:1px solid var(--border);padding:9px 15px;border-radius:12px;font-size:13.5px;transition:.2s;box-shadow:var(--shadow)}
+  .skill:hover{transform:translateY(-2px);border-color:var(--accent)}
+  .skill b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* ===== CONTACT ===== */
+  .contact{
+    background:var(--glass-strong);border:1px solid var(--border);border-radius:var(--radius);
+    padding:46px 36px;text-align:center;position:relative;overflow:hidden;box-shadow:var(--shadow)
+  }
+  .contact::before{content:'';position:absolute;inset:0;background:var(--grad-soft);z-index:0}
+  .contact h2{margin-bottom:8px;position:relative;z-index:1;font-weight:700;color:var(--ink)}
+  .contact p{color:var(--muted);margin-bottom:26px;position:relative;z-index:1;font-size:14.5px}
+  .links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
+  .links a{padding:11px 22px;border:1px solid var(--border);border-radius:999px;font-size:13.5px;font-weight:600;transition:.25s;background:rgba(255,255,255,.6)}
+  .links a:hover{border-color:var(--accent);color:#db2777;transform:translateY(-2px)}
+
+  footer{padding:32px 0;text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;position:relative;z-index:1}
+
+  /* ===== MODAL ===== */
+  .modal-bg{position:fixed;inset:0;background:rgba(40,30,70,.4);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+  .modal-bg.open{display:flex}
+  .modal{max-width:640px;width:100%;background:rgba(255,255,255,.92);backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:var(--radius);padding:32px;max-height:86vh;overflow:auto;position:relative;box-shadow:0 30px 80px rgba(76,60,140,.3)}
+  .modal h3{font-size:22px;margin-bottom:6px;color:var(--ink);font-weight:700}
+  .modal .m-sub{color:#db2777;font-size:14px;margin-bottom:20px;font-weight:600}
+  .modal .m-block{margin-bottom:18px;padding-left:14px;border-left:3px solid transparent;border-image:var(--grad) 1}
+  .modal .m-block h4{font-size:13px;color:var(--accent);margin-bottom:5px;text-transform:uppercase;letter-spacing:1.2px;font-weight:700}
+  .modal .m-block p,.modal .m-block li{color:var(--muted);font-size:14.5px;line-height:1.7}
+  .modal ul{padding-left:20px}
+  .modal .close{position:absolute;top:14px;right:18px;font-size:28px;color:var(--muted);cursor:pointer;line-height:1;background:none;border:0;transition:.2s}
+  .modal .close:hover{color:var(--ink);transform:rotate(90deg)}
+
+	/* —— 3ds Max 弹窗专用：制作流程 / 最终展示 网格 —— */
+  .modal .m-stages{display:grid;grid-template-columns:repeat(1,1fr);gap:14px;margin-top:6px}
+  .modal .m-stage{margin:0}
+  .modal .m-stage img{width:100%;height:240px;object-fit:cover;border-radius:12px;border:1px solid var(--border);display:block;background:rgba(124,58,237,.06);cursor:zoom-in}
+  .modal .m-stage figcaption{font-size:12px;color:var(--accent);font-weight:700;margin-top:6px;text-align:center}
+  .modal .m-stage .ph{height:240px;border-radius:12px;border:1px dashed rgba(124,58,237,.4);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;text-align:center;background:rgba(124,58,237,.05)}
+  .modal .m-imgs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:6px}
+  .modal .m-imgs img{width:100%;height:240px;object-fit:contain;border-radius:12px;border:1px solid var(--border);display:block;background:rgba(124,58,237,.06);cursor:zoom-in}
+  .modal .m-imgs .ph{height:240px;border-radius:12px;border:1px dashed rgba(124,58,237,.4);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;text-align:center;background:rgba(124,58,237,.05)}
+
+
+
+	 /* ===== 图片点击放大（灯箱）===== */
+  .lightbox{position:fixed;inset:0;background:rgba(10,8,20,.88);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;z-index:200;padding:40px}
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:90vw;max-height:85vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5);object-fit:contain;cursor:default}
+  .lightbox .lb-close{position:absolute;top:18px;right:26px;font-size:38px;color:#fff;cursor:pointer;background:none;border:0;line-height:1}
+  .lightbox .lb-close:hover{opacity:.8}
+
+		
+		
+  /* ===== 背景漂浮光斑 ===== */
+  .bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .flow{position:absolute;inset:-30%;z-index:-1;background:linear-gradient(125deg,#e0e7ff,#fbcfe8,#fed7aa,#ddd6fe,#bae6fd,#fbcfe8);background-size:300% 300%;animation:flowShift 6s ease infinite}
+  @keyframes flowShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.62}
+  .b1{width:480px;height:480px;background:#a855f7;top:-90px;left:-70px;animation:floatA 13s ease-in-out infinite}
+  .b2{width:460px;height:460px;background:#ec4899;top:28%;right:-90px;animation:floatB 15s ease-in-out infinite}
+  .b3{width:440px;height:440px;background:#f97316;bottom:-70px;left:28%;animation:floatC 12s ease-in-out infinite}
+  @keyframes floatA{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(160px,120px) scale(1.32)}}
+  @keyframes floatB{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-140px,100px) scale(1.28)}}
+  @keyframes floatC{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(120px,-140px) scale(1.4)}}
+
+  /* ===== 鼠标霓虹拖尾 ===== */
+  .cursor-dot{position:fixed;top:0;left:0;border-radius:50%;pointer-events:none;z-index:90;
+    background:radial-gradient(circle,rgba(219,39,119,.85),rgba(124,58,237,.25) 45%,transparent 72%);
+    mix-blend-mode:screen;will-change:transform}
+
+  @media(max-width:800px){
+    .about-grid{grid-template-columns:1fr}
+    .nav-links{display:none}
+    .stats-row{gap:12px}
+    .stat-card{min-width:110px;max-width:160px;padding:14px 16px}
+    .stat-num{font-size:24px}
+  }
+</style>
+</head>
+<body>
+
+<!-- 背景漂浮光斑 -->
+<div class="bgfx" aria-hidden="true">
+  <span class="flow"></span>
+  <span class="blob b1"></span>
+  <span class="blob b2"></span>
+  <span class="blob b3"></span>
+</div>
+
+<!-- ===================== NAV ===================== -->
+<nav>
+  <div class="wrap nav-inner">
+    <div class="brand">Game Portfolio</div>
+    <div class="nav-links">
+      <a href="#works">作品</a>
+      <a href="#about">关于我</a>
+      <a href="#contact">联系</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-badge"><span class="dot"></span> 开放机会中 · 欢迎联系</div>
+    <h1>游戏开发 · 3D 美术<br/>作品集</h1>
+    <div class="sub">Unity / AR · Unreal Engine · 3ds Max</div>
+    <p class="lead">熟练运用 Unity引擎、AR交互技术、UE以及 3ds Max建模工具独立完成项目全流程落地。既可以从零搭建跑酷、解谜、AR 互动类游戏完整工程，完成逻辑编写与玩法调试；也能够独立完成古建筑、卡通国风场景、微缩室内空间的三维建模、UV 拆分、材质渲染与灯光搭建。以下是我的精选作品。</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px">
+      <a href="#works" class="btn btn-primary">查看作品 ↓</a>
+      <a href="#contact" class="btn btn-ghost">联系我</a>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-num">6</div><div class="stat-label">完成项目</div></div>
+      <div class="stat-card"><div class="stat-num">3</div><div class="stat-label">技术栈方向</div></div>
+      <div class="stat-card"><div class="stat-num">Unity</div><div class="stat-label">核心领域</div></div>
+      <div class="stat-card"><div class="stat-num">全流程</div><div class="stat-label">独立开发能力</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== WORKS ===================== -->
+<section id="works">
+  <div class="wrap">
+    <h2 class="sec-title">作品展示</h2>
+    <p class="sec-sub">点击「查看详情」了解每个项目的职责、技术与成果。</p>
+
+    <div class="filters">
+      <button class="filter active" data-f="all">全部</button>
+      <button class="filter" data-f="dev">Unity 开发</button>
+      <button class="filter" data-f="ue">UE 开发</button>
+      <button class="filter" data-f="art">3D 建模</button>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section id="about">
+  <div class="wrap">
+    <h2 class="sec-title">关于我</h2>
+<!--    <p class="sec-sub">背景、技能与方向。</p>-->
+    <div class="about-grid">
+      <div class="about">
+        <p>作为数字媒体技术专业的学生，擅长游戏独立开发与 3D建模制作，拥有完整项目闭环开发经验。</p>
+				<p>		开发端：掌握 Unity、AR互动游戏开发、Unreal Engine蓝图解谜游戏制作，独立完成三款不同类型小游戏的架构搭建、功能编写与测试优化；</p>
+        <p>3D建模端：熟练使用 3ds Max进行古建筑、国风卡通建筑、室内微缩场景建模渲染，精通建模、UV、材质、布光全流程。</p>
+        <p>具备较强自学能力与落地执行能力，希望入职游戏相关岗位，在团队协作中积累实战经验，长期深耕游戏行业。</p>
+      </div>
+      <div>
+        <div class="skills">
+          <div class="skill"><b>Unity</b> · C# · AR</div>
+          <div class="skill"><b>Unreal Engine</b> · Blueprint</div>
+          <div class="skill"><b>3ds Max</b> · 建模 / 场景</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <h2>一起做点好玩的</h2>
+      <p>欢迎查看我的作品。</p>
+      <div class="links">
+        <a href="mailto:you@example.com">📧1870961217@qq.com</a>
+        <!--<a href="#" target="_blank">GitHub</a>
+        <a href="#" target="_blank">itch.io</a>
+        <a href="#" target="_blank">ArtStation</a>-->
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © <span id="year"></span> LLL的游戏作品集
+</footer>
+
+<!-- ===================== MODAL ===================== -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <button class="close" id="modalClose">×</button>
+    <h3 id="mTitle"></h3>
+    <div class="m-sub" id="mSub"></div>
+    <div id="mBody"></div>
+  </div>
+</div>
+
+<!-- ===================== 图片放大灯箱 ===================== -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-close">×</button>
+  <img src="" alt="放大图">
+</div>
+
+
+<script>
+  const PROJECTS = [
+    /*{
+      id:"ar-parkour", cat:"dev", catLabel:"Unity · AR",
+      title:"AR酷跑", color:"c-dev",
+      tags:["Unity","AR Foundation","C#"],
+      desc:"基于 AR 的跑酷游戏，将虚拟角色叠加到真实环境中进行跑酷挑战。",
+      role:"负责 AR 地面/平面识别、角色跑酷控制、障碍生成与碰撞逻辑。",
+      tech:"Unity 2021+、AR Foundation、C#",
+      highlight:"解决 AR 环境下摄像机抖动导致的角色漂移问题（待补充具体方案与数据）。",
+      result:"（待补充：演示视频播放量 / 展会或课程反馈 / 下载量等量化成果）"
+    },*/
+   
+   {
+      id:"parkour", cat:"dev", catLabel:"Unity",
+      title:"落日街头跑酷", color:"c-dev",
+      img: "images/run.png",
+/*      media:"<video src='video/落日街头跑酷视频.mp4' controls style='width:100%;border-radius:12px' poster='images/落日街头跑酷成果.png'></video>",
+*/
+      media:"<iframe src='https://player.bilibili.com/player.html?bvid=BV1Tzgn6YEDR&page=1' scrolling='no' border='0' frameborder='no' framespacing='0' allowfullscreen='true' width='100%' height='480'></iframe>",
+      
+      tags:["Unity","C#"],
+      desc:"本作品为城市主题 3D 跑酷游戏，区别于传统单跑道跑酷，创新性实现双分支跑道机制，设置简单、复杂两条差异化路线供玩家自主抉择，两条跑道配置不同的障碍物与金币排布，玩家在行进过程中可自由选择路径，兼顾休闲体验与闯关挑战性。游戏具备完整的游戏闭环。",
+      role:
+      "1、独立完成游戏整体逻辑开发。2、实现角色选择预览交互、双分支跑道路线切换逻辑。3、搭建全套 UGUI界面；编写游戏状态管理、音频管理单例脚本。",
+      tech:"Unity、C#、UGUI、单例设计模式",
+      highlight:
+      [
+      "1、玩法创新：双分支跑道设计，提供简单、复杂两条差异化路线，玩家自由选择闯关路径，丰富游戏策略性。",
+      "2、角色预览交互：角色选择面板按需加载 3D 角色模型，支持鼠标拖拽旋转多角度查看人物外观。",
+      "3、完整游戏状态闭环：游戏开始‑路线选择‑受伤‑失败‑胜利‑一键重置，自动复位相机位置、光照环境、血量分数、场景道具，无需重启场景。",
+      "4、数值与防护机制：实现生命值、金币计分系统；协程制作受伤无敌冷却，防止短时间多次扣血，优化游戏手感。",
+      "5、模块化架构：采用单例模式管理游戏 UI 与音频，脚本低耦合，便于功能修改与拓展。" 
+      ],
+      result:"<img src='images/run1.png' style='width:100%;border-radius:12px;margin-top:8px'><img src='images/run2.png' style='width:100%;border-radius:12px;margin-top:8px'><img src='images/run3.png' style='width:100%;border-radius:12px;margin-top:8px'><img src='images/run4.png' style='width:100%;border-radius:12px;margin-top:8px'><img src='images/run5.png' style='width:100%;border-radius:12px;margin-top:8px'>"
+    },
+    {
+      id:"ar-mole", cat:"dev", catLabel:"Unity · AR",
+      title:"AR鼠鼠奇遇记", color:"c-dev",
+      img: "images/AR.png",
+      media:"<iframe src='https://player.bilibili.com/player.html?bvid=BV13agn6MEeq&page=1' scrolling='no' border='0' frameborder='no' framespacing='0' allowfullscreen='true' width='100%' height='480'></iframe>",
+
+      
+      tags:["Unity","AR"],
+      desc:"借助 AR识别现实平面，将地洞、地鼠、炸弹、锤子等三维游戏元素叠加在真实桌面环境。玩家操控虚拟锤子击打随机冒出的地鼠与炸弹。游戏设置封面启动机制，未点击开始前全部游戏逻辑处于冻结状态；击打普通地鼠获得分数，误击炸弹会扣除分数，结合倒计时与目标分数双重条件完成胜负判定，打造沉浸式 AR打地鼠休闲体验。",
+      role:"独立完成整个 AR游戏的功能开发。负责 AR环境适配与空间定位；编写地鼠、炸弹随机刷新与出没逻辑；实现锤子射线击打命中检测等功能的实现。",
+      tech:"Unity、AR、Vuforia Engine、交互、C#",
+      highlight:[
+      "1、完善的游戏状态管控：开局封面锁止全部游戏逻辑，游戏结束自动停止地鼠生成与计时，避免后台逻辑异常运行；",
+			"2、差异化击打反馈：区分普通地鼠、炸弹两套独立粒子、音效与 3D 飘字，通过物体父子绑定解决 AR 透视下文字飘出画面的 bug；",
+			"3、双重胜负判定：支持倒计时结束、分数达标 / 低于阈值两种结束条件，完整实现计分、扣分、胜负弹窗整套交互闭环。"
+      ]
+      ,
+      result:"<img src='images/AR1.png' style='width:100%;border-radius:12px;margin-top:8px'><img src='images/AR2.png' style='width:100%;border-radius:12px;margin-top:8px'><img src='images/AR3.png' style='width:100%;border-radius:12px;margin-top:8px'>"
+
+    },
+    
+    
+    
+    
+    
+    {
+      id:"ue-coin", cat:"ue", catLabel:"Unreal Engine",
+      title:"拾荒归途", color:"c-ue",
+      img: "images/pick.png",
+      
+      media:"<iframe src='https://player.bilibili.com/player.html?bvid=BV1tzgn6YEkD&page=1' scrolling='no' border='0' frameborder='no' framespacing='0' allowfullscreen='true' width='100%' height='480'></iframe>",
+
+
+      tags:["Unreal Engine","Blueprint"],
+      desc:"基于 Unreal Engine 4 制作的 3D 解谜探索小游戏：主角在湿润雾感的异世界中踏上归途。玩家需要跑图探索，收集散落在各个场景中的金币，途中触发多样机关互动，集齐金币即通关。",
+      role:"负责整个游戏的角色移动、金币拾取与计分、障碍与关卡逻辑等功能的实现。",
+      tech:"Unreal Engine、Blueprint",
+			highlight:[
+			  "1、场景设计：户外下雨粒子特效 + 多类室内灯光氛围场景，地形雕刻绘制高低起伏并混合植被材质；",
+			  "2、交互系统丰富：实现了鼠标点击开门、键盘 E 开门、捡钥匙开门三种开关门方式，以及电梯升降平台移动；",
+			  "3、Sequencer 可交互地形：通过触发器联动动画序列实现桥梁搭起/还原的机关互动，用 Do Once 节点解决重复触发问题；",
+			  "4、完整游戏流程闭环：含开始 UI（按钮动画+摄像机切换）、通关 UI、背景音乐循环播放及各环节音效反馈。"
+			],
+      result:"<img src='images/pick2.png' style='width:100%;border-radius:12px;margin-top:8px'><img src='images/pick1.png' style='width:100%;border-radius:12px;margin-top:8px'>"
+    },
+    
+    /*{
+      id:"tree", cat:"art", catLabel:"3ds Max",
+      title:"树木模型", color:"c-art",
+      tags:["3ds Max","建模"],
+      desc:"3ds Max 制作的树木模型，注重造型与贴图质感。",
+      process:[                                                  
+        {label:"参考图", img:""},
+        {label:"白模", img:""},
+        {label:"高模", img:""},
+        {label:"UV", img:""},
+        {label:"贴图", img:""},
+        {label:"渲染", img:""}
+      ],
+      showcase:[]
+    },*/
+    
+    {
+      id:"ancient1", cat:"art", catLabel:"3ds Max",
+      title:"仿古庙宇模型制作", color:"c-art",
+      img: "images/miao.jpg",
+      
+      tags:["3ds Max","建筑"],
+      desc:"运用 3ds Max 完成传统歇山顶小型庙宇完整建模，从结构白模搭建、四视图比例校正，到一体化单张 UV 整图贴图烘焙，再到写实材质灯光渲染全流程独立完成。作品还原古建台基、石栏、木构门窗、翘角瓦顶经典形制，实现古建筑三维资产轻量化贴图方案与写实渲染输出规范",
+      process:[                                                  
+        {label:"白模", img:"images/miaowhite.png"},
+        {label:"UV", img:"images/miaouv.png"},
+        {label:"贴图", img:"images/miaoprocess.png"},
+        {label:"渲染", img:"images/miao.jpg"}
+      ],
+      showcase:["images/miao.jpg"]
+    },
+    {
+      id:"ancient2", cat:"art", catLabel:"3ds Max",
+      title:"卡通中式古风小屋", color:"c-art",
+      img: "images/Q.jpg",
+      
+      tags:["3ds Max","建筑"],
+      desc:"基于 3ds Max 打造 Q 版低多边形中式古风小屋三维模型，提炼传统民居飞檐、瓦顶、木构门窗等国风元素，搭配庭院道具完成完整场景建模与纯白背景专业渲染。",
+      process:[                                                  
+       
+        {label:"白模", img:"images/Qwhite.png"},
+        {label:"贴图", img:"images/Qtie.png"},
+        {label:"渲染", img:"images/Q.jpg"}
+      ],
+      showcase:["images/Q.jpg"]
+    },
+    
+    {
+      id:"cabin", cat:"art", catLabel:"3ds Max",
+      title:"微缩治愈小屋", color:"c-art",
+      img: "images/house.jpg",
+      
+      tags:["3ds Max","场景"],
+      desc:"使用 3ds Max完成微缩单人温馨小屋的三维建模与场景渲染搭建。整体采用治愈奶油风设计，划分休憩、休闲收纳功能区域，运用弧形柜门、圆形观景窗等柔和曲面造型弱化空间棱角；灯光系统重点模拟室外自然光透过圆窗漫射入室内的光影效果，搭配布艺沙发、绿植、软装摆件丰富空间层次，完整展现三维空间建模、材质赋予、布光渲染及场景氛围感。",
+      process:[                                                  
+        {label:"白模", img:"images/housewhite.png"},
+        {label:"贴图", img:"images/housetie.png"},
+        {label:"灯光", img:"images/houselight.png"},
+        {label:"渲染", img:"images/house.jpg"}
+      ],
+      showcase:["images/house.jpg"]
+    },
+    /*{
+      id:"roman", cat:"art", catLabel:"3ds Max",
+      title:"罗马柱", color:"c-art",
+      tags:["3ds Max","道具"],
+      desc:"古典罗马柱小物件模型，适合作为场景点缀。",
+      role:"负责建模与材质。",
+      tech:"3ds Max",
+      highlight:"（待补充：用途 / 面数）",
+      result:"（待补充）"
+    },
+    {
+      id:"vase", cat:"art", catLabel:"3ds Max",
+      title:"青花瓷花瓶", color:"c-art",
+      tags:["3ds Max","道具"],
+      desc:"青花瓷风格花瓶模型，注重纹样与釉面质感。",
+      role:"负责建模、纹样贴图与材质表现。",
+      tech:"3ds Max",
+      highlight:"（待补充：纹样做法 / 材质说明）",
+      result:"（待补充）"
+    }*/
+  ];
+
+  const grid = document.getElementById("grid");
+  const io = ('IntersectionObserver' in window) ? new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.12}) : null;
+  function render(list){
+    grid.innerHTML = list.map(p => `
+      <div class="card" data-cat="${p.cat}">
+        <div class="thumb ${p.color}">
+          <span class="tag">${p.catLabel}</span>
+          ${p.img ? `<img src="${p.img}" alt="${p.title}"/>` : `<span class="ph">${p.title}<br/><small>替换为截图</small></span>`}
+        </div>
+        <div class="card-body">
+          <h3>${p.title}</h3>
+          <div class="tags">${p.tags.map(t=>`<span class="chip">${t}</span>`).join("")}</div>
+          <p>${p.desc}</p>
+          <span class="more" data-id="${p.id}">查看详情 →</span>
+        </div>
+      </div>`).join("");
+    if(io){ grid.querySelectorAll('.card').forEach(c=>io.observe(c)); }
+    else { grid.querySelectorAll('.card').forEach(c=>c.classList.add('in')); }
+  }
+  render(PROJECTS);
+
+  document.querySelectorAll(".filter").forEach(b=>{
+    b.onclick=()=>{
+      document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));
+      b.classList.add("active");
+      const f=b.dataset.f;
+      render(f==="all"?PROJECTS:PROJECTS.filter(p=>p.cat===f));
+    };
+  });
+
+  const bg=document.getElementById("modalBg");
+  function openModal(id){
+    const p=PROJECTS.find(x=>x.id===id);
+    document.getElementById("mTitle").textContent=p.title;
+    document.getElementById("mSub").textContent=p.catLabel+" · "+p.tags.join(" / ");
+    /*document.getElementById("mBody").innerHTML=`
+      <div class="m-block"><h4>项目简介</h4><p>${p.desc}</p></div>
+      <div class="m-block"><h4>我的职责</h4><p>${p.role}</p></div>
+      <div class="m-block"><h4>技术栈</h4><p>${p.tech}</p></div>
+			<div class="m-block"><h4>亮点</h4>${
+			  Array.isArray(p.highlight)
+			    ? '<ul>' + p.highlight.map(x => '<li>' + x + '</li>').join('') + '</ul>'
+			    : '<p>' + p.highlight + '</p>'
+			}</div>
+      <div class="m-block"><h4>过程</h4><p>${p.result}</p></div>
+      <div class="m-block"><h4>成果展示</h4>${p.media}</div>
+
+      `;*/
+     
+         let body;
+    if(p.cat==="art"){
+      // ===== 3ds Max 美术向：作品简介 / 制作流程 / 最终展示 =====
+      const stages=(p.process||[]).map(s=>
+        s.img
+          ? `<figure class="m-stage"><img src="${s.img}"><figcaption>${s.label}</figcaption></figure>`
+          : `<figure class="m-stage"><div class="ph">${s.label}<br>待补充</div><figcaption>${s.label}</figcaption></figure>`
+      ).join("");
+      const show=(p.showcase&&p.showcase.length)
+        ? `<div class="m-imgs">${p.showcase.map(src=>`<img src="${src}">`).join("")}</div>`
+        : `<div class="m-imgs"><div class="ph">待补充多角度渲染图</div></div>`;
+      body=`
+        <div class="m-block"><h4>作品简介</h4><p>${p.desc}</p></div>
+        <div class="m-block"><h4>制作流程</h4><div class="m-stages">${stages}</div></div>
+        <div class="m-block"><h4>最终展示</h4>${show}</div>`;
+    } else {
+      // ===== Unity / UE 保持你原来的样子不动 =====
+      body=`
+        <div class="m-block"><h4>项目简介</h4><p>${p.desc}</p></div>
+        <div class="m-block"><h4>我的职责</h4><p>${p.role}</p></div>
+        <div class="m-block"><h4>技术栈</h4><p>${p.tech}</p></div>
+        <div class="m-block"><h4>亮点</h4>${
+          Array.isArray(p.highlight)
+            ? '<ul>' + p.highlight.map(x => '<li>' + x + '</li>').join('') + '</ul>'
+            : '<p>' + p.highlight + '</p>'
+        }</div>
+        <div class="m-block"><h4>过程</h4><p>${p.result}</p></div>
+        <div class="m-block"><h4>成果展示</h4>${p.media}</div>
+      `;
+    }
+    document.getElementById("mBody").innerHTML=body;
+
+
+    bg.classList.add("open");
+  }
+  grid.addEventListener("click",e=>{
+    const t=e.target.closest(".more");
+    if(t) openModal(t.dataset.id);
+  });
+  document.getElementById("modalClose").onclick=()=>bg.classList.remove("open");
+  bg.onclick=e=>{if(e.target===bg)bg.classList.remove("open")};
+  document.getElementById("year").textContent=new Date().getFullYear();
+
+
+// ===== 图片点击放大（灯箱）=====
+  const lightbox=document.getElementById("lightbox");
+  const lbImg=lightbox.querySelector("img");
+  const lbClose=lightbox.querySelector(".lb-close");
+  document.getElementById("mBody").addEventListener("click",e=>{
+    const img=e.target.closest("img");
+    if(img){ lbImg.src=img.src; lightbox.classList.add("open"); }
+  });
+  lbClose.onclick=()=>lightbox.classList.remove("open");
+  lightbox.onclick=e=>{ if(e.target===lightbox) lightbox.classList.remove("open"); };
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape") lightbox.classList.remove("open"); });
+
+
+  // ====== 鼠标霓虹拖尾（仅支持 hover 的设备）======
+  if(window.matchMedia && window.matchMedia('(hover:hover)').matches){
+    const N=6, trail=[];
+    for(let i=0;i<N;i++){
+      const d=document.createElement('div');
+      d.className='cursor-dot';
+      const s=22-i*2.6;
+      d.style.width=s+'px'; d.style.height=s+'px';
+      d.style.margin=(-s/2)+'px 0 0 '+(-s/2)+'px';
+      document.body.appendChild(d);
+      trail.push({el:d,x:innerWidth/2,y:innerHeight/2});
+    }
+    let mx=innerWidth/2, my=innerHeight/2;
+    addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+    (function loop(){
+      trail.forEach((t,i)=>{
+        const tx=i===0?mx:trail[i-1].x, ty=i===0?my:trail[i-1].y;
+        t.x+=(tx-t.x)*0.32; t.y+=(ty-t.y)*0.32;
+        t.el.style.transform='translate('+t.x+'px,'+t.y+'px)';
+      });
+      requestAnimationFrame(loop);
+    })();
+  }
+</script>
+</body>
+</html>
